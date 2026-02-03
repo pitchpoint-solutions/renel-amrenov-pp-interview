@@ -1,0 +1,27 @@
+<div
+  class="memory-cell"
+  [style.backgroundColor]="hexColor()"
+  [style.borderColor]="borderColor()"
+  [style.borderWidth]="borderWidth()"
+  [style.opacity]="opacity()"
+  [style.boxShadow]="boxShadow()"
+  [class.locked]="isLocked()"
+  [class]="cellClass()"
+  (click)="cellClicked.emit()"
+  role="button"
+  tabindex="0"
+  [attr.aria-label]="ariaLabel()"
+  [attr.title]="tooltip()"
+>
+  <app-cell-indicator
+    [value]="value()"
+    [isLocked]="isLocked()"
+  />
+  <span
+    class="cell-value"
+    [style.textShadow]="textShadow()"
+    [style.color]="textColor()"
+  >
+    {{ value() | formatByte:'hex' }}
+  </span>
+</div>

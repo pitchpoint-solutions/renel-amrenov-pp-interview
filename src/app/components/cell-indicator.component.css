@@ -1,0 +1,10 @@
+.indicator {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}

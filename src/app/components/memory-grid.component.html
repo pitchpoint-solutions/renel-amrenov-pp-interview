@@ -1,0 +1,19 @@
+<div class="grid-stats">
+  <div class="stat">Average Value: {{ averageValue() }}</div>
+  <div class="stat">Max Value: {{ maxValue() }}</div>
+  <div class="stat">Locked Cells: {{ lockedCount() }}</div>
+  <div class="stat">Grid Health: {{ gridHealth() }}%</div>
+</div>
+<div
+  class="grid-container"
+  [style.grid-template-columns]="gridTemplate"
+  [style.filter]="gridFilter()"
+>
+  @for (cell of renderCells(); track $index) {
+    <app-memory-cell
+      [value]="cell.value"
+      [isLocked]="cell.isLocked"
+      (cellClicked)="toggleLock($index)"
+    />
+  }
+</div>
